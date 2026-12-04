@@ -20,9 +20,8 @@ A standalone desktop Java Swing application built with Object-Oriented Programmi
 ## How to Compile and Run (PowerShell)
 
 ```powershell
-New-Item -ItemType Directory -Force -Path out | Out-Null
-$files = @(Get-ChildItem -Recurse -Path src, test -Filter *.java | ForEach-Object { $_.FullName }) + @((Resolve-Path Main.java).Path)
-javac -d out $files
+//Run this in PowerShell from the project root to open the GUI:
+
 java -cp out Main
 ```
 
