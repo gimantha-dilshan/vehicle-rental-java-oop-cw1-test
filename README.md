@@ -18,9 +18,9 @@ A standalone desktop Java Swing application built with Object-Oriented Programmi
 - `test/com/vehiclerental/RentalSystemTest.java` — Automated verification suite
 
 ## How to Compile and Run (PowerShell)
+Run this in PowerShell from the project root to open the GUI:
 
 ```powershell
-//Run this in PowerShell from the project root to open the GUI:
 
 java -cp out Main
 ```
