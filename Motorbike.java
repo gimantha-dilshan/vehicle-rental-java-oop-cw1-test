@@ -7,18 +7,15 @@ public class Motorbike extends Vehicle {
         this.engineCC = engineCC;
     }
 
-    @Override
     public String getVehicleType() {
         return "Motorbike";
     }
 
-    @Override
     public String getDetails() {
         return engineCC + " cc";
     }
 
     // Polymorphism: Motorbike gives a 5% discount for 5 or more days
-    @Override
     public double calculateRentalCost(int days) {
         double total = getDailyRate() * days;
         if (days >= 5) {

@@ -9,18 +9,15 @@ public class Car extends Vehicle {
         this.hasAC = hasAC;
     }
 
-    @Override
     public String getVehicleType() {
         return "Car";
     }
 
-    @Override
     public String getDetails() {
         return seats + " Seats, AC: " + (hasAC ? "Yes" : "No");
     }
 
     // Polymorphism: Car adds $5/day if AC is included
-    @Override
     public double calculateRentalCost(int days) {
         double total = getDailyRate() * days;
         if (hasAC) {

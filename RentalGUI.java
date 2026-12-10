@@ -87,21 +87,18 @@ public class RentalGUI extends JFrame {
         vehicleTable = new JTable(vehicleTableModel);
 
         addBtn.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent e) {
                 addVehicleAction();
             }
         });
 
         updateBtn.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent e) {
                 updateVehicleAction();
             }
         });
 
         deleteBtn.addActionListener(new ActionListener() {
-            @Override
             public void actionPerformed(ActionEvent e) {
                 deleteVehicleAction();
             }

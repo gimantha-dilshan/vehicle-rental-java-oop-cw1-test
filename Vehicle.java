@@ -58,7 +58,6 @@ public abstract class Vehicle {
         this.status = status;
     }
 
-    @Override
     public String toString() {
         return vehicleId + " - " + brand + " " + model + " ($" + dailyRate + "/day)";
     }

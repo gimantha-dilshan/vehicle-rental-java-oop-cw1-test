@@ -40,7 +40,6 @@ public class Customer {
         this.licenseNo = licenseNo;
     }
 
-    @Override
     public String toString() {
         return customerId + " - " + name;
     }
