@@ -1,4 +1,14 @@
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.GridLayout;
+import javax.swing.BorderFactory;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableModel;
 
 public class RentalForm extends javax.swing.JFrame {
@@ -7,6 +17,15 @@ public class RentalForm extends javax.swing.JFrame {
     private DefaultTableModel vehicleTableModel;
     private DefaultTableModel customerTableModel;
     private DefaultTableModel rentalTableModel;
+    private DefaultTableModel ongoingRentalTableModel;
+    private JLabel summaryVehiclesValue;
+    private JLabel summaryCustomersValue;
+    private JLabel summaryRentalsValue;
+    private JLabel summaryOngoingValue;
+    private JLabel summaryCompletedValue;
+    private JLabel summaryIncomeValue;
+    private JLabel summaryOutstandingValue;
+    private JLabel summaryTotalValue;
 
     public RentalForm(RentalManager manager) {
         this.manager = manager;
@@ -17,7 +36,78 @@ public class RentalForm extends javax.swing.JFrame {
         customerTableModel = (DefaultTableModel) tblCustomers.getModel();
         rentalTableModel = (DefaultTableModel) tblRentals.getModel();
 
+        tabbedPane.addTab("Ongoing & Summary", createSummaryPanel());
         refreshAll();
+    }
+
+    private JPanel createSummaryPanel() {
+        JPanel panel = new JPanel(new BorderLayout(12, 12));
+        panel.setBorder(BorderFactory.createEmptyBorder(18, 18, 18, 18));
+
+        JLabel title = new JLabel("Rental overview");
+        title.setFont(title.getFont().deriveFont(Font.BOLD, 22f));
+        JLabel subtitle = new JLabel("Live rental status and financial summary. Income below is calculated from returned rentals; payments are not tracked separately.");
+        subtitle.setForeground(new Color(95, 105, 115));
+        JPanel heading = new JPanel(new BorderLayout(0, 5));
+        heading.add(title, BorderLayout.NORTH);
+        heading.add(subtitle, BorderLayout.CENTER);
+
+        JPanel metrics = new JPanel(new GridLayout(2, 4, 10, 10));
+        metrics.setBorder(BorderFactory.createEmptyBorder(14, 0, 8, 0));
+        summaryVehiclesValue = new JLabel("0");
+        summaryCustomersValue = new JLabel("0");
+        summaryRentalsValue = new JLabel("0");
+        summaryOngoingValue = new JLabel("0");
+        summaryCompletedValue = new JLabel("0");
+        summaryIncomeValue = new JLabel("$0.00");
+        summaryOutstandingValue = new JLabel("$0.00");
+        summaryTotalValue = new JLabel("$0.00");
+        metrics.add(createMetricCard("Vehicles", summaryVehiclesValue));
+        metrics.add(createMetricCard("Customers", summaryCustomersValue));
+        metrics.add(createMetricCard("All rentals", summaryRentalsValue));
+        metrics.add(createMetricCard("Ongoing rentals", summaryOngoingValue));
+        metrics.add(createMetricCard("Returned rentals", summaryCompletedValue));
+        metrics.add(createMetricCard("Income from returned rentals", summaryIncomeValue));
+        metrics.add(createMetricCard("Ongoing rental value", summaryOutstandingValue));
+        metrics.add(createMetricCard("Total rental value", summaryTotalValue));
+
+        JPanel top = new JPanel(new BorderLayout());
+        top.add(heading, BorderLayout.NORTH);
+        top.add(metrics, BorderLayout.CENTER);
+
+        ongoingRentalTableModel = new DefaultTableModel(
+                new Object[][]{},
+                new String[]{"Rental ID", "Vehicle", "Customer", "Days", "Rental Value ($)"}) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+        JTable ongoingTable = new JTable(ongoingRentalTableModel);
+        ongoingTable.setRowHeight(26);
+        ongoingTable.setFillsViewportHeight(true);
+        JScrollPane ongoingScroll = new JScrollPane(ongoingTable);
+        ongoingScroll.setBorder(BorderFactory.createTitledBorder("Currently ongoing rentals"));
+
+        panel.add(top, BorderLayout.NORTH);
+        panel.add(ongoingScroll, BorderLayout.CENTER);
+        return panel;
+    }
+
+    private JPanel createMetricCard(String title, JLabel value) {
+        JPanel card = new JPanel(new BorderLayout(0, 8));
+        card.setBackground(Color.WHITE);
+        card.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(new Color(220, 226, 232)),
+                BorderFactory.createEmptyBorder(12, 14, 12, 14)));
+        JLabel caption = new JLabel(title);
+        caption.setForeground(new Color(95, 105, 115));
+        value.setFont(value.getFont().deriveFont(Font.BOLD, 20f));
+        value.setForeground(new Color(33, 75, 120));
+        value.setHorizontalAlignment(SwingConstants.LEFT);
+        card.add(caption, BorderLayout.NORTH);
+        card.add(value, BorderLayout.CENTER);
+        return card;
     }
 
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -28,7 +118,7 @@ public class RentalForm extends javax.swing.JFrame {
         lblVId = new javax.swing.JLabel();
         txtVId = new javax.swing.JTextField();
         lblVType = new javax.swing.JLabel();
-        cmbVType = new javax.swing.JComboBox<>();
+        cmbVType = new javax.swing.JComboBox<String>();
         lblVBrand = new javax.swing.JLabel();
         txtVBrand = new javax.swing.JTextField();
         lblVModel = new javax.swing.JLabel();
@@ -59,9 +149,9 @@ public class RentalForm extends javax.swing.JFrame {
         tblCustomers = new javax.swing.JTable();
         panelRentals = new javax.swing.JPanel();
         lblRVehicle = new javax.swing.JLabel();
-        cmbRVehicle = new javax.swing.JComboBox<>();
+        cmbRVehicle = new javax.swing.JComboBox<Vehicle>();
         lblRCustomer = new javax.swing.JLabel();
-        cmbRCustomer = new javax.swing.JComboBox<>();
+        cmbRCustomer = new javax.swing.JComboBox<Customer>();
         lblRDays = new javax.swing.JLabel();
         txtRDays = new javax.swing.JTextField();
         btnRent = new javax.swing.JButton();
@@ -76,7 +166,7 @@ public class RentalForm extends javax.swing.JFrame {
 
         lblVType.setText("Type:");
 
-        cmbVType.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Car", "Van", "Motorbike" }));
+        cmbVType.setModel(new javax.swing.DefaultComboBoxModel<String>(new String[] { "Car", "Van", "Motorbike" }));
 
         lblVBrand.setText("Brand:");
 
@@ -304,7 +394,7 @@ public class RentalForm extends javax.swing.JFrame {
                 .addGap(12, 12, 12))
         );
 
-        tabbedPane.addTab("Customers", panelCustomers);
+        tabbedPane.addTab("Customerssss", panelCustomers);
 
         lblRVehicle.setText("Vehicle:");
 
@@ -607,6 +697,44 @@ public class RentalForm extends javax.swing.JFrame {
                     r.getStatus()
             });
         }
+
+        refreshSummaryTab();
+    }
+
+    private void refreshSummaryTab() {
+        ongoingRentalTableModel.setRowCount(0);
+        int ongoingCount = 0;
+        int completedCount = 0;
+        double ongoingValue = 0.0;
+        double completedIncome = 0.0;
+        double totalRentalValue = 0.0;
+
+        for (Rental rental : manager.getRentals()) {
+            totalRentalValue += rental.getTotalCost();
+            if ("Active".equalsIgnoreCase(rental.getStatus())) {
+                ongoingCount++;
+                ongoingValue += rental.getTotalCost();
+                ongoingRentalTableModel.addRow(new Object[]{
+                        rental.getRentalId(),
+                        rental.getVehicle().getBrand() + " " + rental.getVehicle().getModel(),
+                        rental.getCustomer().getName(),
+                        rental.getDays(),
+                        String.format("$%.2f", rental.getTotalCost())
+                });
+            } else if ("Returned".equalsIgnoreCase(rental.getStatus())) {
+                completedCount++;
+                completedIncome += rental.getTotalCost();
+            }
+        }
+
+        summaryVehiclesValue.setText(String.valueOf(manager.getVehicles().size()));
+        summaryCustomersValue.setText(String.valueOf(manager.getCustomers().size()));
+        summaryRentalsValue.setText(String.valueOf(manager.getRentals().size()));
+        summaryOngoingValue.setText(String.valueOf(ongoingCount));
+        summaryCompletedValue.setText(String.valueOf(completedCount));
+        summaryIncomeValue.setText(String.format("$%.2f", completedIncome));
+        summaryOutstandingValue.setText(String.format("$%.2f", ongoingValue));
+        summaryTotalValue.setText(String.format("$%.2f", totalRentalValue));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
