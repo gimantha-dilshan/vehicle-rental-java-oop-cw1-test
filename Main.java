@@ -4,9 +4,8 @@ public class Main {
     public static void main(String[] args) {
         SwingUtilities.invokeLater(new Runnable() {
             public void run() {
-                RentalManager manager = new RentalManager();
-                RentalGUI gui = new RentalGUI(manager);
-                gui.setVisible(true);
+                LoginGUI login = new LoginGUI();
+                login.setVisible(true);
             }
         });
     }
