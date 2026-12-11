@@ -11,6 +11,7 @@ public class RentalForm extends javax.swing.JFrame {
     public RentalForm(RentalManager manager) {
         this.manager = manager;
         initComponents();
+        applyVisualStyle();
         setLocationRelativeTo(null);
 
         vehicleTableModel = (DefaultTableModel) tblVehicles.getModel();
@@ -18,6 +19,105 @@ public class RentalForm extends javax.swing.JFrame {
         rentalTableModel = (DefaultTableModel) tblRentals.getModel();
 
         refreshAll();
+    }
+
+    private void applyVisualStyle() {
+        javax.swing.JPanel shell = new javax.swing.JPanel(new java.awt.BorderLayout());
+        shell.setBackground(UITheme.BACKGROUND);
+        shell.add(createHeaderPanel(), java.awt.BorderLayout.NORTH);
+
+        java.awt.Container oldParent = tabbedPane.getParent();
+        if (oldParent != null) {
+            oldParent.remove(tabbedPane);
+        }
+        tabbedPane.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 13));
+        tabbedPane.setBackground(UITheme.WHITE);
+        tabbedPane.setOpaque(true);
+        tabbedPane.setBorder(javax.swing.BorderFactory.createEmptyBorder(4, 12, 12, 12));
+        shell.add(tabbedPane, java.awt.BorderLayout.CENTER);
+        setContentPane(shell);
+
+        stylePanel(panelVehicles);
+        stylePanel(panelCustomers);
+        stylePanel(panelRentals);
+
+        UITheme.styleTable(tblVehicles);
+        UITheme.styleTable(tblCustomers);
+        UITheme.styleTable(tblRentals);
+        UITheme.styleInput(txtVId);
+        UITheme.styleInput(txtVBrand);
+        UITheme.styleInput(txtVModel);
+        UITheme.styleInput(txtVRate);
+        UITheme.styleInput(txtVExtra);
+        UITheme.styleInput(txtCId);
+        UITheme.styleInput(txtCName);
+        UITheme.styleInput(txtCPhone);
+        UITheme.styleInput(txtCLicense);
+        UITheme.styleInput(txtRDays);
+        UITheme.styleComboBox(cmbVType);
+        UITheme.styleComboBox(cmbRVehicle);
+        UITheme.styleComboBox(cmbRCustomer);
+
+        UITheme.styleButton(btnAddVehicle, UITheme.GREEN);
+        UITheme.styleButton(btnUpdateRate, UITheme.BLUE);
+        UITheme.styleButton(btnDeleteVehicle, UITheme.RED);
+        UITheme.styleButton(btnAddCustomer, UITheme.GREEN);
+        UITheme.styleButton(btnUpdatePhone, UITheme.BLUE);
+        UITheme.styleButton(btnDeleteCustomer, UITheme.RED);
+        UITheme.styleButton(btnRent, UITheme.GREEN);
+        UITheme.styleButton(btnReturn, UITheme.BLUE);
+
+        chkAC.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 12));
+        chkAC.setForeground(UITheme.TEXT);
+        chkAC.setOpaque(false);
+        styleLabels();
+
+        setSize(1180, 760);
+        setMinimumSize(new java.awt.Dimension(980, 650));
+    }
+
+    private javax.swing.JPanel createHeaderPanel() {
+        javax.swing.JPanel header = new javax.swing.JPanel(new java.awt.BorderLayout());
+        header.setBackground(UITheme.NAVY);
+        header.setBorder(javax.swing.BorderFactory.createEmptyBorder(18, 24, 18, 24));
+
+        javax.swing.JPanel copy = new javax.swing.JPanel();
+        copy.setOpaque(false);
+        copy.setLayout(new javax.swing.BoxLayout(copy, javax.swing.BoxLayout.Y_AXIS));
+
+        javax.swing.JLabel title = new javax.swing.JLabel("VEHICLE RENTAL");
+        title.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 21));
+        title.setForeground(UITheme.WHITE);
+        javax.swing.JLabel subtitle = new javax.swing.JLabel("Fleet, customers and bookings in one place");
+        subtitle.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 12));
+        subtitle.setForeground(new java.awt.Color(194, 207, 222));
+        copy.add(title);
+        copy.add(javax.swing.Box.createVerticalStrut(3));
+        copy.add(subtitle);
+        header.add(copy, java.awt.BorderLayout.WEST);
+
+        javax.swing.JLabel badge = new javax.swing.JLabel("MANAGEMENT DASHBOARD");
+        badge.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 11));
+        badge.setForeground(new java.awt.Color(208, 222, 237));
+        header.add(badge, java.awt.BorderLayout.EAST);
+        return header;
+    }
+
+    private void stylePanel(javax.swing.JPanel panel) {
+        panel.setBackground(UITheme.WHITE);
+        panel.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 8, 8, 8));
+    }
+
+    private void styleLabels() {
+        javax.swing.JLabel[] labels = {
+            lblVId, lblVType, lblVBrand, lblVModel, lblVRate, lblVExtra,
+            lblCId, lblCName, lblCPhone, lblCLicense,
+            lblRVehicle, lblRCustomer, lblRDays
+        };
+        for (javax.swing.JLabel label : labels) {
+            label.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 12));
+            label.setForeground(UITheme.TEXT);
+        }
     }
 
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents

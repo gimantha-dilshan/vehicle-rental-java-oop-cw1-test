@@ -4,7 +4,27 @@ public class LoginForm extends javax.swing.JFrame {
 
     public LoginForm() {
         initComponents();
+        applyVisualStyle();
+        setSize(470, 350);
         setLocationRelativeTo(null);
+    }
+
+    private void applyVisualStyle() {
+        getContentPane().setBackground(UITheme.BACKGROUND);
+        lblTitle.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 23));
+        lblTitle.setForeground(UITheme.NAVY);
+        lblUsername.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 13));
+        lblPassword.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 13));
+        lblUsername.setForeground(UITheme.TEXT);
+        lblPassword.setForeground(UITheme.TEXT);
+        UITheme.styleInput(txtUsername);
+        UITheme.styleInput(txtPassword);
+        UITheme.styleButton(btnLogin, UITheme.BLUE);
+        UITheme.styleButton(btnClear, new java.awt.Color(113, 127, 145));
+        lblHint.setText("Staff access  |  Vehicle rental management");
+        lblHint.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 12));
+        lblHint.setForeground(UITheme.MUTED);
+        getRootPane().setDefaultButton(btnLogin);
     }
 
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -47,7 +67,7 @@ public class LoginForm extends javax.swing.JFrame {
 
         lblHint.setForeground(new java.awt.Color(102, 102, 102));
         lblHint.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblHint.setText("ponnaya");
+        lblHint.setText("Default : admin, 1234");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
