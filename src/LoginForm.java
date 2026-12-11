@@ -47,7 +47,7 @@ public class LoginForm extends javax.swing.JFrame {
 
         lblHint.setForeground(new java.awt.Color(102, 102, 102));
         lblHint.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblHint.setText("ponnaya");
+        lblHint.setText("Default: admin, 1234");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
